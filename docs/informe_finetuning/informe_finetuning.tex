@@ -568,6 +568,20 @@ en TablaFinal: \spp{Icterus mesomelas} en 42--45\,s y 51--54\,s, con confianzas 
         interpreta \code{models/} como la carpeta de pesos de BirdNET.
 \end{itemize}
 
+\IfFileExists{figuras_app/app_global.jpg}{%
+\paragraph{La aplicación antes y ahora.} La figura~\ref{fig:appantesahora} compara las dos opciones sobre la misma carpeta de nueve grabaciones de AM001
+(25/07/2025). Ambas encuentran las 50 detecciones validadas por el equipo. Con BirdNET global, la aplicación propone 82 detecciones de 25 especies,
+entre ellas especies imposibles en el sitio, como un martín pescador de Eurasia o una vanga de Madagascar, y el 61\,\% de sus detecciones está
+confirmado. Con el clasificador local propone 55 detecciones de 10 especies, y el 91\,\% está confirmado.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras_app/app_global.jpg}\caption{Antes: BirdNET global.}\end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras_app/app_local.jpg}\caption{Ahora: clasificador local CONDESAN.}\end{subfigure}
+  \caption{Tabla de detecciones de la aplicación con la misma carpeta de AM001.}\label{fig:appantesahora}
+\end{figure}
+}{}
+
 \subsection{Recomendaciones de uso}
 Para grabaciones del bosque seco de la campaña CONDESAN, se recomienda activar el clasificador local, que reemplaza la lista global por la local con umbrales
 calibrados. Las anomalías de BirdNET siguen disponibles para descubrir especies fuera de la lista. Los perfiles manuales con pocos clips (3--5) siguen siendo útiles
@@ -576,6 +590,27 @@ Si está instalado el verificador local (sección~\ref{sec:verificador}), convie
 \emph{CONDESAN · revisar}: son las que menos se parecen a las validadas de su especie.
 
 \input{segunda_fase}
+
+% ============================================================================
+\section{Conclusiones}\label{sec:conclusiones}
+% ============================================================================
+\begin{enumerate}
+  \item \textbf{BirdNET, restringido a las especies locales, es el mejor detector disponible para estos datos.} Con las 16\,629 grabaciones obtiene una mAP de
+        0,850, frente a 0,601 de la mejor sonda entrenada desde cero y 0,361 de los perfiles que usaba la aplicación. Reentrenar su última capa no lo mejora.
+  \item \textbf{La lista local es imprescindible.} Sin ella, el 52\,\% de las detecciones de BirdNET con umbral 0,25 corresponde a especies ajenas a la zona.
+        El clasificador local CONDESAN, con 33 especies y umbrales por especie, elimina esas falsas alarmas sin perder detecciones validadas.
+  \item \textbf{Las etiquetas solo cubren lo que BirdNET propuso.} El equipo revisó las propuestas con puntuación de 0,25 o más, por combinaciones de sesión y especie
+        (604 de 708 completas, 92 sin revisar). Por debajo de ese umbral no existe ningún ejemplo confirmado, ni de presencia ni de ausencia.
+  \item \textbf{El ajuste profundo no mejora a BirdNET con estas etiquetas.} Afinar desde la representación final hasta dos sub-bloques convolucionales sube la
+        detección de cantos atenuados de \deepAttBirdnet{} a, como mucho, \deepAttDeep\,\%, pero ningún modelo pasa el control de seguridad y la profundidad no
+        aporta frente a una corrección sencilla. El límite está en las etiquetas, no en el modelo.
+  \item \textbf{La mejora validada es descartar falsos positivos.} El verificador en dos etapas, en el que BirdNET propone y una sonda local ordena, sube la
+        colocación de los rechazos de \deepRejBirdnet{} a \deepRejTwoStage{} y deja fuera \deepRejRemovedTwoStage{} de los \deepRejections{} rechazos, frente a
+        \deepRejRemovedBirdnet{} de BirdNET. Está integrado en la aplicación como opción.
+  \item \textbf{El siguiente avance depende de nuevas anotaciones} en la zona gris (puntuaciones de BirdNET entre 0,05 y 0,25): escuchar las 323 ventanas en
+        discrepancia, anotar las 300 ventanas aleatorias ya preparadas y aclarar las 92 combinaciones sin revisar. Con ellas se podrá volver a entrenar
+        y, sobre todo, medir sin sesgo si un modelo detecta más que BirdNET.
+\end{enumerate}
 
 % ============================================================================
 \section{Trabajo futuro}

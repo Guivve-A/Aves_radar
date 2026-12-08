@@ -23,6 +23,10 @@ que nadie revisó, que el régimen estricto cuenta como errores. La última capa
 $-0{,}003$ (IC 95\,\% [$-0{,}006$; $-0{,}001$]). Los umbrales por especie del clasificador local no cambian. Las cifras del conjunto completo
 sustituyen a las del subconjunto en cualquier comunicación de resultados.
 
+El conjunto completo también precisa el peso de las especies no locales (sección~\ref{sec:resultados}). Sin lista local, BirdNET emite 41\,778
+detecciones con umbral 0,25, y el 52\,\% corresponde a especies que no figuran entre las 88 validadas de la campaña. Con umbral 0,5 la proporción
+es del 29\,\%, y con 0,75 del 13\,\%. Son más altas que en el subconjunto porque este se eligió entre grabaciones con detecciones revisadas.
+
 \subsection{Muestra estratificada para el aprendizaje profundo}\label{sec:muestra}
 Afinar capas convolucionales exige guardar las activaciones intermedias de cada ventana (unas diez veces más voluminosas que el
 \emph{embedding}) y disponer del audio para construir mezclas. Con las 16\,629 grabaciones no era viable en este entorno, así que se extrajo

@@ -142,6 +142,20 @@ mientras que la sonda que se distribuye se ajusta con todas las sesiones. En las
 marca el \deepFlagHeldValid\,\% de las validadas (\deepFlagHeldMarked{} de \deepFlagHeldOf), algo distinto del 5\,\% nominal: la marca es una ayuda para
 priorizar la escucha, no un filtro. El archivo contiene los pesos de la sonda, no los de BirdNET, y no se publica en el repositorio.
 
+\IfFileExists{figuras_app/app_verificador.png}{%
+La figura~\ref{fig:appverificador} muestra la aplicación con el verificador instalado, sobre seis grabaciones de AM002 elegidas porque contenían
+detecciones dudosas. La aplicación encontró 69 detecciones de cinco especies, y el verificador marcó nueve como \emph{CONDESAN · revisar}, en naranja;
+las demás aparecen como \emph{CONDESAN}. Al seleccionar una detección, la aplicación muestra su espectrograma y permite escucharla. Como las grabaciones
+se eligieron por tener detecciones dudosas, la proporción marcada en esta figura es mayor que la habitual.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figuras_app/app_verificador.png}
+  \caption{Pestaña de detecciones con el verificador. La fila seleccionada (\spp{Mimus longicaudatus}, 26\,\%) está marcada como \emph{CONDESAN · revisar};
+  debajo, su espectrograma.}\label{fig:appverificador}
+\end{figure}
+}{}
+
 \subsection{Lectura de los resultados y límites}\label{sec:lectura2}
 \begin{enumerate}
   \item \textbf{El límite está en las etiquetas, no en el modelo.} Se afinaron las capas profundas de BirdNET con una pérdida adaptada al proceso de

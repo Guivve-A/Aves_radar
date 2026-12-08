@@ -41,3 +41,6 @@ docs/**/*.lot
 
 # Verificador local: sonda entrenada con datos del proyecto (se entrega aparte, no se versiona)
 local_models/**/verificador_local.npz
+
+# Capturas de la aplicacion para el informe (se entregan aparte, no se publican)
+docs/informe_finetuning/figuras_app/
